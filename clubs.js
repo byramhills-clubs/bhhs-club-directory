@@ -6,6 +6,7 @@
     tags      words people might search for that aren't in the description ("music", "STEM")
     note      one extra line shown when the club is opened
     links     buttons shown when the club is opened: [{ label: "...", url: "..." }]
+    photos    pictures shown when the club is opened: ["https://..."]. Link to the school's own site.
     calendar  turns on the "Add to calendar" button. Only add it when the club meets on a set schedule.
               repeat: "weekly" (every week) or "first" (first of that weekday each month)
               days:   two-letter days, e.g. ["TU", "TH"]
@@ -24,7 +25,10 @@ const CLUBS = [
     advisor: "Mr. Gilbert",
     email: "mgilbert@byramhills.net",
     tags: ["trivia", "competition"],
-    calendar: { repeat: "weekly", days: ["TH"], start: "14:30", end: "16:00" }
+    calendar: { repeat: "weekly", days: ["TH"], start: "14:30", end: "16:00" },
+    photos: [
+      "https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/June_2026/Academic_Team.jpg"
+    ]
   },
   {
     name: "AI Roundtable",
@@ -153,7 +157,10 @@ const CLUBS = [
     description: "A national science competition for grades 9-12. Events include written tests, hands-on lab tasks, and devices you build ahead of time. Byram Hills hosts the regional competition, sends two teams, and has made it to the state level 12 times since 2009.",
     advisor: "Dr. Beeken",
     email: "pbeeken@byramhills.net",
-    tags: ["science", "competition", "STEM"]
+    tags: ["science", "competition", "STEM"],
+    photos: [
+      "https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/February_2026/Updated_Images/SO.jpg"
+    ]
   },
   {
     name: "Shark Tank Club",
@@ -340,7 +347,10 @@ const CLUBS = [
     description: "Builds sportsmanship and leadership among student athletes, focusing on teamwork, respect, and integrity. Members run workshops at HCC and help athletes become role models.",
     advisor: "Ms. Healy and Ms. Mirsky",
     email: "khealy@byramhills.net,mmirsky@byramhills.net",
-    tags: ["sports", "leadership"]
+    tags: ["sports", "leadership"],
+    photos: [
+      "https://www.byramhills.org/uploaded/DO/2025-2026_School_Year/Community_Connection/April_15/SALT.jpg"
+    ]
   },
   {
     name: "Students of Cultural Association (SOCA)",
@@ -351,7 +361,10 @@ const CLUBS = [
     description: "Celebrates cultural diversity and helps students from all backgrounds feel included. Members plan events for heritage months, organize volunteer work, and hold discussions.",
     advisor: "Mr. Torres",
     email: "rtorres@byramhills.net",
-    tags: ["culture", "community"]
+    tags: ["culture", "community"],
+    photos: [
+      "https://www.byramhills.org/uploaded/Media_Center/Press_Release_Photos/Multicultural_Night/Beige_minimalist_photo_collage.jpg"
+    ]
   },
   {
     name: "Student Wellness Advisory Committee (SWAC)",
@@ -434,7 +447,10 @@ const CLUBS = [
     description: "Uses art to serve the community. Activities include pumpkin painting, fundraisers, and art shows, plus projects with Coman Hill, Wampus, veterans, and children's hospitals.",
     advisor: "Ms. Karlin and Ms. Menasche",
     email: "jkarlin@byramhills.net,amenasche@byramhills.net",
-    tags: ["art", "community service"]
+    tags: ["art", "community service"],
+    photos: [
+      "https://www.byramhills.org/uploaded/DO/2025-2026_School_Year/Community_Connection/May_15/NAHS.jpg"
+    ]
   },
   {
     name: "One World Club",
@@ -514,7 +530,10 @@ const CLUBS = [
     description: "A student-run art gallery that puts on themed shows during the year featuring work by students and staff, including painting, photography, music, and writing. Watch the Google Classroom for calls for entries, or help behind the scenes by learning to hang, mat, and select artwork.",
     advisor: "Ms. Karlin and Ms. Horn",
     email: "jkarlin@byramhills.net,lhorn@byramhills.net",
-    tags: ["art", "exhibitions"]
+    tags: ["art", "exhibitions"],
+    photos: [
+      "https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/February_2026/Art_Show.jpg"
+    ]
   },
   {
     name: "Byram Beat",
@@ -548,7 +567,10 @@ const CLUBS = [
     description: "A relaxed, creative place to work with clay, from hand sculpting to the pottery wheel. Open to everyone, no experience needed.",
     advisor: "Ms. Menasche",
     email: "amenasche@byramhills.net",
-    tags: ["art", "pottery"]
+    tags: ["art", "pottery"],
+    photos: [
+      "https://www.byramhills.org/uploaded/Media_Center/2024-2025/Press_Photos/Ceramic/480798970_1188715029590321_7009555849695916270_n.jpg"
+    ]
   },
   {
     name: "Chess Club",
@@ -683,7 +705,13 @@ const CLUBS = [
     description: "The high school's theater group, putting on three shows a year from plays to musicals. Named after Joy Varley, who led the program for 28 years. This year is the group's 60th anniversary.",
     advisor: "Dr. Coates",
     email: "dcoates@byramhills.net",
-    tags: ["theater", "acting", "music"]
+    tags: ["theater", "acting", "music"],
+    photos: [
+      "https://www.byramhills.org/uploaded/Media_Center/2026-2027/Press_Release_Content/Arsenic_Old_Lace/DSC01660.JPG",
+      "https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/December_2025/MASTER1.jpg",
+      "https://www.byramhills.org/uploaded/Media_Center/2024-2025/Press_Photos/Chicago/Chicago_2.jpg",
+      "https://www.byramhills.org/uploaded/Media_Center/2024-2025/Press_Photos/The_Hollow/TheHollow_1.jpg"
+    ]
   },
   {
     name: "Turning Point USA",
