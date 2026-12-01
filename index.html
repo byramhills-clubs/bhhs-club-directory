@@ -665,6 +665,35 @@ mark {
 
 .print-only { display: none; }
 
+/* Club photos inside an opened row */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.shots img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: var(--paper-dark);
+  transition: opacity .15s;
+}
+
+.shots a:hover img { opacity: .85; }
+
+.shots.one { grid-template-columns: minmax(0, 560px); }
+.shots.one img { aspect-ratio: auto; max-height: 360px; object-fit: contain; object-position: left; background: none; }
+
+.details p.shots-note {
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
 /* Week view */
 .week-grid {
   display: grid;
@@ -1032,7 +1061,7 @@ footer a { color: var(--maroon); }
   @page { margin: 14mm; }
   body, #directory { background: white !important; }
   .image-wall, #hero, .controls, .status, .guide, footer, .note,
-  .toggle, .details, .masthead-top .back, #helpLink, .saved-mark { display: none !important; }
+  .toggle, .details, .shots, .masthead-top .back, #helpLink, .saved-mark { display: none !important; }
   #directory { display: block !important; animation: none !important; }
   .title-row h1 { font-size: 30px; }
   .title-note { font-size: 12px; }
@@ -1075,16 +1104,16 @@ footer a { color: var(--maroon); }
 <body class="landing">
 
 <div class="image-wall" aria-hidden="true">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FArtsTA%2FArtsTA_3.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lohud.com%2Fgcdn%2Fauthoring%2Fauthoring-images%2F2026%2F02%2F28%2FPWES%2F88920816007-sec-1-class-a-semifinal-pearl-river-v-byram-hills-63.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2022-2023_School_Year%2FNews_Photos%2FGirls_Tennis_Parade%2FParade-6.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FTri-M_Music_Induction%2FTri_M_Student_Inductees_2026.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2022-2023_School_Year%2FNews_Photos%2F331359428_725609122492447_3841704454143609742_n.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FCommunity_Connection%2FJune_2026%2FCharney.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FASR_January%2FASR_Reg_300_v010726.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lohud.com%2Fgcdn%2Fpresto%2F2018%2F09%2F29%2FPWES%2F437371d8-448c-4861-9759-2bd1f30dac87-fb092818byram02.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FCum_Laude_Induction%2FCL_FullGroup.jpg&f=1&nofb=1">
-  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2023-2024_School_Year%2FSpectrum_Story_Images%2FRobotics_1.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/June_2026/Academic_Team.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2024-2025/Press_Photos/Chicago/Chicago_2.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/February_2026/Updated_Images/VEX-2.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/December_2025/0Y1A8371.JPG">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2026-2027/Press_Release_Content/Arsenic_Old_Lace/DSC01660.JPG">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2025-2026/Community_Connection/February_2026/Updated_Images/SO.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2024-2025/Press_Photos/Fine_Arts/JK_1.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2023-2024_School_Year/Press_Release_Photos/Almost_Maine/AM_0.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Community_Connection/November_2025/homecomingField.jpg">
+  <img class="image" alt="" src="https://www.byramhills.org/uploaded/Media_Center/2023-2024_School_Year/Press_Release_Photos/All_District_Music_Festivals/String_2.jpg">
 </div>
 
 <header id="hero">
@@ -1330,6 +1359,16 @@ function set(changes) {
   drawList();
 }
 
+/* ---------- club photos ---------- */
+function photoStrip(club) {
+  const photos = club.photos || [];
+  if (!photos.length) return "";
+  return `<div class="shots ${photos.length === 1 ? "one" : ""}">
+    ${photos.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(club.name)}" loading="lazy"></a>`).join("")}
+  </div>
+  <p class="shots-note">Photos from the Byram Hills district website. Click one to see it full size.</p>`;
+}
+
 /* ---------- one row ---------- */
 function rowHTML(club) {
   const flexible = !club.days.some(d => WEEKDAYS.includes(d));
@@ -1362,7 +1401,10 @@ function rowHTML(club) {
       <span class="print-only">${esc(club.advisor)}${club.emails.length ? " · " + esc(club.emails.join(", ")) : ""}</span>
     </button>
     <div class="details">
-      <p>${mark(club.description)}</p>
+      <div>
+        <p>${mark(club.description)}</p>
+        ${photoStrip(club)}
+      </div>
       <dl>
         <dt>Advisor</dt><dd>${mark(club.advisor)}</dd>
         ${club.emails.length ? `<dt>Email</dt><dd>${club.emails.map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>")}</dd>` : ""}
@@ -1615,8 +1657,102 @@ $("#resetBtn").addEventListener("click", showAll);
 $("#printBtn").addEventListener("click", () => window.print());
 $("#nothingReset").addEventListener("click", showAll);
 
+/* ---------- photo wall: keeps swapping in new photos ---------- */
+// Paths on byramhills.org. To add a photo, add its path here.
+const WALL_PHOTOS = [
+  "Media_Center/2025-2026/Community_Connection/June_2026/Academic_Team.jpg",
+  "Media_Center/2024-2025/Press_Photos/Chicago/Chicago_2.jpg",
+  "Media_Center/2025-2026/Community_Connection/February_2026/Updated_Images/VEX-2.jpg",
+  "Media_Center/2025-2026/Community_Connection/December_2025/0Y1A8371.JPG",
+  "Media_Center/2026-2027/Press_Release_Content/Arsenic_Old_Lace/DSC01660.JPG",
+  "Media_Center/2025-2026/Community_Connection/February_2026/Updated_Images/SO.jpg",
+  "Media_Center/2024-2025/Press_Photos/Fine_Arts/JK_1.jpg",
+  "Media_Center/2023-2024_School_Year/Press_Release_Photos/Almost_Maine/AM_0.jpg",
+  "Community_Connection/November_2025/homecomingField.jpg",
+  "Media_Center/2023-2024_School_Year/Press_Release_Photos/All_District_Music_Festivals/String_2.jpg",
+  "Media_Center/2025-2026/Community_Connection/February_2026/Updated_Images/Hockey.jpg",
+  "DO/2025-2026_School_Year/Community_Connection/April_15/VEX.jpg",
+  "DO/2025-2026_School_Year/Community_Connection/March_15/VEX.png",
+  "DO/2025-2026_School_Year/Community_Connection/May_15/NAHS.jpg",
+  "Community_Connection/November_2025/StudentGov_2.jpg",
+  "DO/2025-2026_School_Year/Community_Connection/April_15/WESEF.jpg",
+  "Media_Center/2025-2026/Community_Connection/December_2025/MASTER1.jpg",
+  "Media_Center/2025-2026/Community_Connection/December_2025/MASTER2.jpg",
+  "Media_Center/2025-2026/Press_Releases/ServantTwoMasters/MASTER3.jpg",
+  "Media_Center/2025-2026/Press_Releases/ServantTwoMasters/MASTER4.jpg",
+  "Media_Center/2024-2025/Press_Photos/The_Hollow/TheHollow_1.jpg",
+  "Media_Center/2024-2025/Press_Photos/The_Hollow/TheHollow_2.jpg",
+  "Media_Center/2024-2025/Press_Photos/The_Hollow/TheHollow_4.jpg",
+  "Media_Center/2024-2025/Press_Photos/Chicago/Chicago_1.jpg",
+  "Media_Center/2024-2025/Press_Photos/Chicago/Chicago_3.jpg",
+  "Media_Center/2024-2025/Press_Photos/Chicago/Chicago_4.jpg",
+  "Media_Center/2023-2024_School_Year/Press_Release_Photos/Almost_Maine/AM_12.jpg",
+  "Media_Center/2023-2024_School_Year/Press_Release_Photos/Almost_Maine/AM_7.jpg",
+  "Media_Center/2023-2024_School_Year/Press_Release_Photos/Almost_Maine/AM_1.jpg",
+  "Media_Center/2025-2026/Press_Releases/BOGO/BOGO_Group.jpg",
+  "Media_Center/2025-2026/Press_Releases/Thespian_Induction/Thespian.jpg",
+  "Media_Center/2026-2027/Press_Release_Content/Closer_Than_Ever/860340168_1703335911461561_8075185107759622785_n.jpg",
+  "Media_Center/2025-2026/Press_Releases/Tri-M_Music_Induction/Tri_M_Student_Inductees_2026.jpg",
+  "Media_Center/2024-2025/Press_Photos/TriM/Tri-M_1.jpg",
+  "Media_Center/2024-2025/Press_Photos/Disney_2025/Disney_3.jpg",
+  "Media_Center/2024-2025/Press_Photos/Disney_2025/Disney_4.jpg",
+  "Media_Center/2024-2025/Press_Photos/Fine_Arts/Eve_Nepo.jpg",
+  "Media_Center/2024-2025/Press_Photos/Ceramic/480798970_1188715029590321_7009555849695916270_n.jpg",
+  "Media_Center/2024-2025/Press_Photos/Scholastic/Reflected.jpg",
+  "Media_Center/2024-2025/Press_Photos/Scholastic/Timeless_Bites_on_Italian_Steps.jpeg",
+  "Media_Center/2025-2026/Press_Releases/Science_Symp/ASR_Group_Photo_2026.png",
+  "Media_Center/2024-2025/Press_Photos/Feb_Science/L_to_R_Justin,_Dan,_Harrison.JPG",
+  "Media_Center/2024-2025/Press_Photos/Pink_the_Rink/PTR_2025.jpg",
+  "Media_Center/2025-2026/Press_Releases/Boys_Tennis/BVT_Parade.jpg",
+  "Media_Center/2025-2026/Press_Releases/EFTours/2025_Tour_1.jpg"
+];
+
+const wall = {
+  timer: null,
+  start() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 860px)").matches) return;
+    if (this.timer) return;
+    const slots = [...document.querySelectorAll(".image-wall .image")];
+    const base = "https://www.byramhills.org/uploaded/";
+    const showing = () => new Set(slots.map(s => s.getAttribute("src")));
+    let last = -1;
+
+    // Wait for the first fly-in, then let opacity fade freely
+    setTimeout(() => {
+      slots.forEach(s => {
+        s.style.animation = "none";
+        s.style.opacity = "1";
+        s.style.transform = "rotate(var(--rotation))";
+        s.style.transition = "opacity .7s ease";
+      });
+      this.timer = setInterval(() => {
+        if (document.hidden || document.body.classList.contains("landing") === false) return;
+        const on = showing();
+        const choices = WALL_PHOTOS.map(p => base + p).filter(u => !on.has(u));
+        if (!choices.length) return;
+        let i;
+        do { i = Math.floor(Math.random() * slots.length); } while (i === last && slots.length > 1);
+        last = i;
+        const next = choices[Math.floor(Math.random() * choices.length)];
+        const pre = new Image();
+        pre.onload = () => {
+          const slot = slots[i];
+          slot.style.opacity = "0";
+          setTimeout(() => { slot.src = next; slot.style.opacity = "1"; }, 700);
+        };
+        pre.src = next;
+      }, 2200);
+    }, 1900);
+  },
+  stop() {
+    clearInterval(this.timer);
+    this.timer = null;
+  }
+};
+
 /* ---------- landing <-> directory ---------- */
 function openDirectory() {
+  wall.stop();
   document.querySelector(".image-wall").classList.add("fade-out");
   document.body.classList.remove("landing");
   $("#hero").style.display = "none";
@@ -1625,6 +1761,7 @@ function openDirectory() {
 }
 
 function backToStart() {
+  wall.start();
   $("#directory").classList.remove("open");
   $("#hero").style.display = "";
   document.body.classList.add("landing");
@@ -1645,6 +1782,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- start ---------- */
+wall.start();
 const now = new Date();
 const year = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
 $("#dateLine").textContent = `${year}–${String(year + 1).slice(2)} school year`;
