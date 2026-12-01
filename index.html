@@ -6,6 +6,12 @@
 <title>Byram Hills Club Directory</title>
 <meta name="description" content="Every club at Byram Hills High School: when it meets, where, and who to email.">
 <link rel="icon" href="favicon.png">
+<meta property="og:title" content="Byram Hills Club Directory">
+<meta property="og:description" content="Every club at Byram Hills High School: when it meets, where, and who to email.">
+<meta property="og:image" content="https://byramhills-clubs.github.io/bhhs-club-directory/bhLogo.png">
+<meta property="og:url" content="https://byramhills-clubs.github.io/bhhs-club-directory/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -630,6 +636,121 @@ mark {
   padding: 0 1px;
 }
 
+.status-right { display: flex; gap: 18px; }
+
+.topics { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+
+.topics button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fix {
+  align-self: center;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-soft) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.print-only { display: none; }
+
+/* Week view */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.day-col {
+  padding: 0 12px 16px;
+  border-left: 1px solid var(--rule);
+}
+
+.day-col:first-child { border-left: none; padding-left: 0; }
+.day-col:last-child { padding-right: 0; }
+
+.day-col h3 {
+  margin: 0 0 6px;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+}
+
+.day-col h3 span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--maroon);
+  vertical-align: 3px;
+  margin-left: 4px;
+}
+
+.day-col.today h3 { border-bottom: 2px solid var(--maroon); }
+
+.wk {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.wk b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.wk small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.wk:hover b { color: var(--maroon); }
+
+.day-col .none {
+  margin: 10px 0;
+  font-size: 13px;
+  color: #a39c8e;
+  font-style: italic;
+}
+
+.unset {
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.unset button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.unset button:hover { color: var(--maroon); text-decoration-color: var(--maroon); }
+
 /* Nothing found */
 .nothing {
   display: none;
@@ -892,9 +1013,49 @@ footer a { color: var(--maroon); }
   .row-main .where { order: 4; }
 
   .details { grid-template-columns: 1fr; gap: 18px; }
+  .week-grid { grid-template-columns: 1fr; }
+  .day-col, .day-col:first-child { border-left: none; padding: 0 0 10px; }
+  .fix { margin-left: 0; }
   .guide { grid-template-columns: 1fr; gap: 40px; }
   #helpLink { display: none; }
   .details p { font-size: 17px; }
+}
+
+/* ---------------------------------------------------------
+   PRINTING: a plain list on paper
+   --------------------------------------------------------- */
+@media print {
+  @page { margin: 14mm; }
+  body, #directory { background: white !important; }
+  .image-wall, #hero, .controls, .status, .guide, footer, .note,
+  .toggle, .details, .masthead-top .back, #helpLink, .saved-mark { display: none !important; }
+  #directory { display: block !important; animation: none !important; }
+  .title-row h1 { font-size: 30px; }
+  .title-note { font-size: 12px; }
+  .masthead { padding-top: 0; }
+  .col-heads { display: grid !important; }
+  .col-heads, .row-main { grid-template-columns: minmax(0, 1fr) 100px 170px 110px 0; gap: 12px; }
+  .row-main { padding: 6px 0; grid-template-columns: minmax(0, 1fr) 100px 170px 110px 0 !important; gap: 2px 12px !important; }
+  .row-main .when, .row-main .where, .row-main .days-col, .row-main .toggle { grid-column: auto !important; grid-row: auto !important; order: 0 !important; }
+  .group { grid-template-columns: 34px minmax(0, 1fr) !important; }
+  .page { padding: 0 !important; max-width: none; }
+  .title-row { flex-direction: row !important; align-items: flex-end !important; }
+  .title-note { display: none !important; }
+  .week-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .day-col, .day-col:first-child { padding: 0 6px 8px !important; border-left: 1px solid #ccc !important; }
+  .day-col h3 { font-size: 15px; padding: 6px 0; }
+  .wk b { font-size: 11px; }
+  .wk small { font-size: 9px; }
+  .name { font-size: 14px; }
+  .cat, .cell, .mono, .strip-note { font-size: 10px; }
+  .strip span { width: 14px; height: 15px; font-size: 8px; }
+  .strip span.on, .strip span.on.today { background: #000 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-only { display: block; grid-column: 1 / -1; font-size: 10px; color: #444; margin-top: -2px; }
+  .row { break-inside: avoid; }
+  .group-mark { font-size: 22px; }
+  mark { background: none; }
+  #week:not([hidden]) ~ * { display: none; }
+  .wk { break-inside: avoid; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -961,7 +1122,10 @@ footer a { color: var(--maroon); }
   <div class="page">
     <div class="status">
       <span id="count" aria-live="polite"></span>
-      <button id="resetBtn" hidden>show all clubs</button>
+      <span class="status-right">
+        <button id="resetBtn" hidden>show all clubs</button>
+        <button id="printBtn">print this list</button>
+      </span>
     </div>
 
     <div class="col-heads" id="colHeads" aria-hidden="true">
@@ -969,6 +1133,7 @@ footer a { color: var(--maroon); }
     </div>
 
     <div id="list"></div>
+    <div id="week" hidden></div>
 
     <div class="nothing" id="nothing">
       <p id="nothingTitle">Nothing under that.</p>
@@ -1061,7 +1226,8 @@ const TODAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
 CLUBS.forEach(club => {
   club.id = club.name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   club.emails = (club.email || "").split(",").map(e => e.trim()).filter(Boolean);
-  club.text = [club.name, club.category, club.description, club.advisor, club.location, club.meetingTime]
+  club.tags = club.tags || [];
+  club.text = [club.name, club.category, club.description, club.advisor, club.location, club.meetingTime, club.tags.join(" ")]
     .join(" ").toLowerCase();
 });
 
@@ -1132,9 +1298,10 @@ function drawControls() {
     CATEGORIES.map(c => tab(c, c, CLUBS.filter(x => x.category === c && fits(x, "cat")).length)).join("") +
     `<button class="tab" data-starred aria-pressed="${state.starred}">Starred<sup>${starred.size}</sup></button>` +
     `<span class="spacer"></span>
-     <span class="order">List by
+     <span class="order">Show by
        <button data-order="az" aria-pressed="${state.order === "az"}">name</button> /
-       <button data-order="cat" aria-pressed="${state.order === "cat"}">category</button>
+       <button data-order="cat" aria-pressed="${state.order === "cat"}">category</button> /
+       <button data-order="week" aria-pressed="${state.order === "week"}">week</button>
      </span>`;
 }
 
@@ -1188,6 +1355,7 @@ function rowHTML(club) {
       <span class="cell when ${unknown(club.meetingTime) ? "muted" : ""}">${unknown(club.meetingTime) ? "not set yet" : mark(club.meetingTime)}</span>
       <span class="cell where mono ${unknown(club.location) ? "muted" : ""}">${unknown(club.location) ? "—" : mark(club.location)}</span>
       <span class="toggle" aria-hidden="true">+</span>
+      <span class="print-only">${esc(club.advisor)}${club.emails.length ? " · " + esc(club.emails.join(", ")) : ""}</span>
     </button>
     <div class="details">
       <p>${mark(club.description)}</p>
@@ -1196,12 +1364,15 @@ function rowHTML(club) {
         ${club.emails.length ? `<dt>Email</dt><dd>${club.emails.map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>")}</dd>` : ""}
         <dt>Meets</dt><dd>${unknown(club.meetingTime) ? "Ask the advisor" : esc(club.meetingTime)}${unknown(club.location) ? "" : ", " + esc(club.location)}</dd>
         ${club.note ? `<dt>Good to know</dt><dd>${esc(club.note)}</dd>` : ""}
+        ${club.tags.length ? `<dt>Topics</dt><dd class="topics">${club.tags.map(t => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</dd>` : ""}
       </dl>
       <div class="actions">
         ${mailLinks}
         ${(club.links || []).map(l => `<a class="act" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
         <button class="act" data-star="${club.id}">${isStarred ? "★ Starred" : "☆ Star this club"}</button>
+        ${club.calendar ? `<button class="act" data-cal="${club.id}">Add to calendar</button>` : ""}
         <button class="act" data-link="${club.id}">Copy link</button>
+        <a class="fix" href="mailto:clewick@byramhills.net?subject=${encodeURIComponent("Correction: " + club.name)}&body=${encodeURIComponent("What's wrong or out of date:\n\n")}">Something wrong here?</a>
       </div>
     </div>
   </div>`;
@@ -1216,6 +1387,14 @@ function drawList() {
     const q = state.q.toLowerCase();
     shown.sort((a, b) => b.name.toLowerCase().includes(q) - a.name.toLowerCase().includes(q));
   }
+
+  // Week view: one column per school day
+  if (state.order === "week") {
+    drawWeek();
+    return;
+  }
+  $("#week").hidden = true;
+  $("#list").hidden = false;
 
   let groups = [];
   if (state.q) {
@@ -1258,6 +1437,110 @@ function drawList() {
   }
 }
 
+/* ---------- week view ---------- */
+function drawWeek() {
+  const shown = CLUBS.filter(c => fits(c, "day")).sort((a, b) => a.name.localeCompare(b.name));
+  const unset = shown.filter(c => !c.days.some(d => WEEKDAYS.includes(d)));
+
+  $("#list").hidden = true;
+  $("#week").hidden = false;
+  $("#colHeads").style.display = "none";
+  $("#nothing").classList.remove("show");
+
+  $("#week").innerHTML = `
+    <div class="week-grid">
+      ${WEEKDAYS.map(d => {
+        const here = shown.filter(c => c.days.includes(d));
+        return `<section class="day-col ${d === TODAY ? "today" : ""}">
+          <h3>${d}${d === TODAY ? " <span>today</span>" : ""}</h3>
+          ${here.length ? here.map(c => `
+            <button class="wk" data-goto="${c.id}">
+              <b>${mark(c.name)}</b>
+              <small>${unknown(c.meetingTime) ? "time not set" : esc(c.meetingTime)}</small>
+            </button>`).join("") : `<p class="none">Nothing listed</p>`}
+        </section>`;
+      }).join("")}
+    </div>
+    ${unset.length ? `<p class="unset"><b>${unset.length}</b> ${unset.length === 1 ? "club doesn't" : "clubs don't"} have a set day:
+      ${unset.map(c => `<button data-goto="${c.id}">${esc(c.name)}</button>`).join(", ")}</p>` : ""}`;
+
+  const filtered = state.q || state.cat !== "All" || state.starred;
+  let words = `${shown.length} ${shown.length === 1 ? "club" : "clubs"} by day`;
+  if (state.cat !== "All") words += ` in ${state.cat}`;
+  if (state.starred) words += ", starred only";
+  if (state.q) words += ` matching “${state.q}”`;
+  $("#count").textContent = words;
+  $("#resetBtn").hidden = !filtered;
+}
+
+$("#week").addEventListener("click", e => {
+  const b = e.target.closest("[data-goto]");
+  if (!b) return;
+  const id = b.dataset.goto;
+  set({ order: "az", open: id, q: "", day: null });
+  $("#q").value = "";
+  $("#lookup").classList.remove("has-text");
+  history.replaceState(null, "", "#" + id);
+  jumpTo(id);
+});
+
+/* ---------- add to calendar (.ics file) ---------- */
+function calendarFile(club) {
+  const cal = club.calendar;
+  const pad = n => String(n).padStart(2, "0");
+  const DAYNUM = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
+
+  // First meeting on or after today
+  const first = new Date();
+  first.setHours(0, 0, 0, 0);
+  const wanted = cal.days.map(d => DAYNUM[d]);
+  for (let i = 0; i < 40; i++) {
+    const okDay = wanted.includes(first.getDay());
+    const okWeek = cal.repeat !== "first" || first.getDate() <= 7;
+    if (okDay && okWeek) break;
+    first.setDate(first.getDate() + 1);
+  }
+
+  const ymd = `${first.getFullYear()}${pad(first.getMonth() + 1)}${pad(first.getDate())}`;
+  const t = hm => hm.replace(":", "") + "00";
+  const endYear = first.getMonth() >= 7 ? first.getFullYear() + 1 : first.getFullYear();
+  const rule = cal.repeat === "first"
+    ? `FREQ=MONTHLY;BYDAY=${cal.days.map(d => "1" + d).join(",")}`
+    : `FREQ=WEEKLY;BYDAY=${cal.days.join(",")}`;
+  const clean = text => String(text).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Students Who Code//Byram Hills Club Directory//EN",
+    "BEGIN:VEVENT",
+    `UID:${club.id}-${ymd}@byramhills-clubs.github.io`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;TZID=America/New_York:${ymd}T${t(cal.start)}`,
+    `DTEND;TZID=America/New_York:${ymd}T${t(cal.end)}`,
+    `RRULE:${rule};UNTIL=${endYear}0620T235959Z`,
+    `SUMMARY:${clean(club.name)}`,
+    `LOCATION:${clean(unknown(club.location) ? "Byram Hills High School" : club.location + ", Byram Hills High School")}`,
+    `DESCRIPTION:${clean(club.meetingTime + ". Advisor: " + club.advisor + ". Meetings can be canceled for holidays and events, so check with the club.")}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+}
+
+function downloadCalendar(id) {
+  const club = CLUBS.find(c => c.id === id);
+  const blob = new Blob([calendarFile(club)], { type: "text/calendar" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = club.id + ".ics";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  note("Calendar file downloaded. Open it to add the meetings.");
+}
+
 /* ---------- opening a row ---------- */
 $("#list").addEventListener("click", e => {
   const opener = e.target.closest("[data-open]");
@@ -1282,6 +1565,17 @@ $("#list").addEventListener("click", e => {
 
   if (link) {
     copy(location.href.split("#")[0] + "#" + link.dataset.link, "Link copied");
+  }
+
+  const cal = e.target.closest("[data-cal]");
+  if (cal) downloadCalendar(cal.dataset.cal);
+
+  const tag = e.target.closest("[data-tag]");
+  if (tag) {
+    $("#q").value = tag.dataset.tag;
+    $("#lookup").classList.add("has-text");
+    set({ q: tag.dataset.tag, open: null, cat: "All", day: null, starred: false });
+    window.scrollTo({ top: $(".controls").offsetTop });
   }
 });
 
@@ -1314,6 +1608,7 @@ function showAll() {
 }
 
 $("#resetBtn").addEventListener("click", showAll);
+$("#printBtn").addEventListener("click", () => window.print());
 $("#nothingReset").addEventListener("click", showAll);
 
 /* ---------- landing <-> directory ---------- */
