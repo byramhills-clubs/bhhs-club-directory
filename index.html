@@ -1,21 +1,59 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" href="https://raw.githubusercontent.com/byramhills-clubs/bhhs-club-directory/main/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Byram Hills Club Directory</title>
+<meta name="description" content="Every club at Byram Hills High School: when it meets, where, and who to email.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
+/* ---------------------------------------------------------
+   Colors: school maroon on paper. One accent, no gradients.
+   --------------------------------------------------------- */
+:root {
+  --paper: #f5f1e8;
+  --paper-dark: #ebe5d8;
+  --ink: #1c1a17;
+  --ink-soft: #5c574e;
+  --rule: #cfc7b6;
+  --maroon: #9a1c1f;
+  --maroon-tint: #ecd9d3;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
 }
 
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #111;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+body.landing { overflow: hidden; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   LANDING (the original photo wall, kept as it was)
+   --------------------------------------------------------- */
 .image-wall {
   position: fixed;
   inset: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .image {
@@ -23,7 +61,6 @@
   object-fit: cover;
   border-radius: 12px;
   opacity: 0;
-  border: none;
   animation: appear 1s ease forwards;
 }
 
@@ -39,27 +76,22 @@
 .image:nth-child(10) { right: 5%; bottom: -5%; width: 17%; height: 29%; --rotation: 6deg; animation-delay: .9s; }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(35px) rotate(var(--rotation)) scale(.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(var(--rotation)) scale(1);
-  }
+  from { opacity: 0; transform: translateY(35px) rotate(var(--rotation)) scale(.9); }
+  to   { opacity: 1; transform: translateY(0) rotate(var(--rotation)) scale(1); }
 }
 
 .image-wall.fade-out .image {
   opacity: 0 !important;
-  transition: opacity 0.8s ease;
+  transition: opacity .6s ease;
   animation: none;
-  transform: translateY(0) rotate(var(--rotation)) scale(1);
+  transform: rotate(var(--rotation));
 }
 
-#content {
+#hero {
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -67,22 +99,10 @@
   text-align: center;
   padding: 20px;
   background: radial-gradient(ellipse, rgba(0,0,0,.2), rgba(0,0,0,.35));
-  transition: justify-content .7s ease;
-  overflow: hidden;
 }
 
-#logo, #thingy {
-  flex-shrink: 0;
-  transition: transform .7s ease, width .7s ease;
-}
-
-#logo {
-  width: 70pt;
-}
-
-#thingy {
-  width: 500pt;
-}
+#logo { width: 70pt; }
+#thingy { width: min(500pt, 88vw); }
 
 #TheButton {
   margin-top: 35px;
@@ -91,166 +111,1021 @@
   border-radius: 40px;
   background: none;
   color: white;
+  font-family: Arial, sans-serif;
   font-weight: bold;
   letter-spacing: 2px;
-  cursor: pointer;
-  transition: opacity .3s ease;
 }
 
-#TheButton:hover {
-  background: white;
-  color: black;
-}
+#TheButton:hover { background: white; color: black; }
 
-
-#clubList {
+/* ---------------------------------------------------------
+   THE DIRECTORY: a sheet of paper that slides up over the photos
+   --------------------------------------------------------- */
+#directory {
   display: none;
-  width: min(700px, 90vw);
-  height: 0;
-  background: rgb(23,23,23);
-  border-radius: 20px;
-  margin-top: 25px;
-  opacity: 0;
-  overflow-y: auto;
-  transition: height .7s ease, opacity .5s ease;
+  position: relative;
+  z-index: 3;
+  background: var(--paper);
+  min-height: 100vh;
 }
 
-#content.open {
-  justify-content: flex-start;
-  padding-top: 25px;
-}
-
-#content.open #logo {
-  transform: scale(.75);
-}
-
-#content.open #thingy {
-  transform: scale(.75);
-}
-
-#content.open #TheButton {
-  display: none;
-}
-
-#content.open #clubList {
+#directory.open {
   display: block;
-  height: 65vh;
-  opacity: 1;
-  animation: popup .7s ease forwards;
+  animation: sheet .55s cubic-bezier(.2,.7,.2,1) both;
 }
 
-@keyframes popup {
-  from {
-    transform: translateY(80px) scale(.95);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
+@keyframes sheet {
+  from { transform: translateY(100vh); }
+  to   { transform: none; }
 }
 
-@media (max-width: 800px) {
-  .image {
-    display: none;
-  }
-
-  #thingy {
-    width: 300pt;
-  }
-
-  #TheButton {
-    width: 120pt;
-    height: 40pt;
-    border-radius: 15pt;
-    padding: 5pt 10pt;
-  }
-
-  #content.open {
-    padding-top: 15px;
-  }
-
-  #content.open #logo {
-    transform: scale(.65);
-  }
-
-  #content.open #thingy {
-    transform: scale(.75);
-  }
-
-  #content.open #clubList {
-    width: 95vw;
-    height: 65vh;
-  }
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 28px;
 }
 
-#clubList {
-  padding: 15px;
+/* Masthead */
+.masthead {
+  padding-top: 26px;
 }
 
-.club-card {
-  background: none;
-  color: white;
-  text-align: left;
-  padding: 20px;
-  padding-top: 5pt;
-  margin-bottom: 15px;
-  border-radius: 14px;
-}
-
-.club-card h2 {
-  margin: 0 0 5px;
-}
-
-.club-card p {
-  line-height: 1.5;
-}
-
-.club-category {
-  display: inline-block;
-  background: #505050;
-  padding: 5px 10px;
-  border-radius: 20px;
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
   font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
 }
 
-.club-card a {
-  color: #8abaff;
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.back img { width: 22px; }
+.back:hover { color: var(--maroon); }
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 22px 0 18px;
+  border-bottom: 3px double var(--ink);
+}
+
+.title-row h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: .95;
+  letter-spacing: -.02em;
+}
+
+.title-row h1 i {
+  color: var(--maroon);
+  font-weight: 400;
+}
+
+.title-note {
+  max-width: 280px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* Controls */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.controls .page {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px 32px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+
+.lookup {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.lookup label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 6px 0 8px;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink);
+  outline: none;
+}
+
+.lookup input::placeholder { color: #a39c8e; font-style: italic; }
+.lookup input::-webkit-search-cancel-button { display: none; }
+.lookup:focus-within { border-color: var(--maroon); }
+
+.lookup .clear {
+  border: none;
+  background: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--maroon);
+  padding: 0;
+  visibility: hidden;
+}
+
+.lookup.has-text .clear { visibility: visible; }
+
+/* The week: five boxes you can click */
+.week {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.week-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.week-boxes {
+  display: flex;
+  border: 1.5px solid var(--ink);
+}
+
+.week-boxes button {
+  width: 40px;
+  height: 36px;
+  border: none;
+  border-right: 1px solid var(--ink);
+  background: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  position: relative;
+}
+
+.week-boxes button:last-child { border-right: none; }
+.week-boxes button:hover { background: var(--paper-dark); }
+
+.week-boxes button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.week-boxes button.is-today::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: var(--maroon);
+}
+
+.week-boxes button.is-today[aria-pressed="true"]::after { background: var(--paper); }
+
+.tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 2px 0 4px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+}
+
+.tab sup {
+  font-family: var(--mono);
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.tab:hover { color: var(--ink); }
+
+.tab[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--maroon);
+}
+
+.tabs .spacer { flex: 1; }
+
+.order {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.order button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.order button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: var(--maroon);
+}
+
+/* Status line under the controls */
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.status button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Column headings for the list */
+.col-heads,
+.row-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 200px 150px 28px;
+  gap: 20px;
+  align-items: baseline;
+}
+
+.col-heads {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Letter / category groups */
+.group {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  border-bottom: 1px solid var(--ink);
+}
+
+.group-mark {
+  padding-top: 14px;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.group-mark.small {
+  font-size: 15px;
+  line-height: 1.25;
+  font-style: italic;
+  padding-right: 8px;
+}
+
+.group.by-category { grid-template-columns: 1fr; }
+
+.group.by-category .group-mark {
+  padding: 26px 0 6px;
+  font-size: 28px;
+  font-style: italic;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* One club */
+.row {
+  border-top: 1px solid var(--rule);
+}
+
+.group .row:first-of-type { border-top: none; }
+.group.by-category .row:first-of-type { border-top: none; }
+.group.by-category .cat { display: none; }
+
+.row-main {
+  width: 100%;
+  padding: 15px 0;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.row-main:hover .name { color: var(--maroon); }
+
+.row-main:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+.name {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.saved-mark {
+  color: var(--maroon);
+  font-size: 15px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
+.cat {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.cell {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.cell.muted { color: #a39c8e; }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* Tiny week strip in each row */
+.strip {
+  display: inline-flex;
+  gap: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.strip span {
+  width: 19px;
+  height: 21px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  color: #b3ab9c;
+}
+
+.strip span.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.strip span.on.today {
+  background: var(--maroon);
+  border-color: var(--maroon);
+}
+
+.strip-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.toggle {
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--ink-soft);
+  text-align: right;
+  transition: transform .2s;
+}
+
+.row.open .toggle { transform: rotate(45deg); color: var(--maroon); }
+
+/* Expanded details */
+.details {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 32px;
+  padding: 2px 0 24px;
+}
+
+.row.open .details { display: grid; }
+
+.details p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.details dl {
+  margin: 0;
+  font-size: 14px;
+}
+
+.details dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 2px 0 12px;
+  line-height: 1.45;
+}
+
+.details a {
+  color: var(--maroon);
+  text-underline-offset: 3px;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.act {
+  padding: 9px 14px;
+  border: 1.5px solid var(--ink);
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
   text-decoration: none;
 }
 
+.act:hover { background: var(--ink); color: var(--paper); }
+
+.act.primary {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: white;
+}
+
+.act.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+mark {
+  background: var(--maroon-tint);
+  color: inherit;
+  padding: 0 1px;
+}
+
+/* Nothing found */
+.nothing {
+  display: none;
+  padding: 50px 0 70px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.nothing.show { display: block; }
+
+.nothing p {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 24px;
+}
+
+.nothing span {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.nothing button {
+  margin-top: 16px;
+}
+
+footer {
+  padding: 34px 0 60px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+footer a { color: var(--maroon); }
+
+.note {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 10px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 50;
+}
+
+.note.show { opacity: 1; }
+
+/* ---------------------------------------------------------
+   SMALL SCREENS
+   --------------------------------------------------------- */
+@media (max-width: 860px) {
+  .image { display: none; }
+  #thingy { width: 300pt; }
+
+  .page { padding: 0 18px; }
+  .masthead-top { font-size: 11px; }
+  .back, #dateLine { white-space: nowrap; }
+  .back { font-size: 11px; }
+  .title-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .title-note { text-align: left; }
+
+  .controls .page { grid-template-columns: 1fr; }
+  .lookup label { display: none; }
+  .lookup input { font-size: 19px; }
+  .week-boxes button { width: 36px; }
+
+  .col-heads { display: none; }
+
+  .group { grid-template-columns: 38px minmax(0, 1fr); }
+  .group-mark { font-size: 30px; }
+
+  .row-main {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 6px 10px;
+  }
+
+  .row-main .when,
+  .row-main .where,
+  .row-main .days-col { grid-column: 1; }
+
+  .row-main .toggle { grid-column: 2; grid-row: 1; }
+
+  .row-main .days-col { order: 2; }
+  .row-main .when { order: 3; }
+  .row-main .where { order: 4; }
+
+  .details { grid-template-columns: 1fr; gap: 18px; }
+  .details p { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 
-<body style="margin:0; background:#111; font-family:Arial,sans-serif; overflow:hidden; user-select:none;">
+<body class="landing">
 
-<div class="image-wall">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FArtsTA%2FArtsTA_3.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lohud.com%2Fgcdn%2Fauthoring%2Fauthoring-images%2F2026%2F02%2F28%2FPWES%2F88920816007-sec-1-class-a-semifinal-pearl-river-v-byram-hills-63.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2022-2023_School_Year%2FNews_Photos%2FGirls_Tennis_Parade%2FParade-6.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FTri-M_Music_Induction%2FTri_M_Student_Inductees_2026.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2022-2023_School_Year%2FNews_Photos%2F331359428_725609122492447_3841704454143609742_n.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FCommunity_Connection%2FJune_2026%2FCharney.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FASR_January%2FASR_Reg_300_v010726.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lohud.com%2Fgcdn%2Fpresto%2F2018%2F09%2F29%2FPWES%2F437371d8-448c-4861-9759-2bd1f30dac87-fb092818byram02.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FCum_Laude_Induction%2FCL_FullGroup.jpg&f=1&nofb=1">
-  <img class="image" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2023-2024_School_Year%2FSpectrum_Story_Images%2FRobotics_1.jpg&f=1&nofb=1">
+<div class="image-wall" aria-hidden="true">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FArtsTA%2FArtsTA_3.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lohud.com%2Fgcdn%2Fauthoring%2Fauthoring-images%2F2026%2F02%2F28%2FPWES%2F88920816007-sec-1-class-a-semifinal-pearl-river-v-byram-hills-63.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2022-2023_School_Year%2FNews_Photos%2FGirls_Tennis_Parade%2FParade-6.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FTri-M_Music_Induction%2FTri_M_Student_Inductees_2026.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2022-2023_School_Year%2FNews_Photos%2F331359428_725609122492447_3841704454143609742_n.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FCommunity_Connection%2FJune_2026%2FCharney.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FASR_January%2FASR_Reg_300_v010726.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.lohud.com%2Fgcdn%2Fpresto%2F2018%2F09%2F29%2FPWES%2F437371d8-448c-4861-9759-2bd1f30dac87-fb092818byram02.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2025-2026%2FPress_Releases%2FCum_Laude_Induction%2FCL_FullGroup.jpg&f=1&nofb=1">
+  <img class="image" alt="" src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.byramhills.org%2Fuploaded%2FMedia_Center%2F2023-2024_School_Year%2FSpectrum_Story_Images%2FRobotics_1.jpg&f=1&nofb=1">
 </div>
 
-<div id="content">
-  <img id="logo" src="https://raw.githubusercontent.com/byramhills-clubs/bhhs-club-directory/main/bhLogo.png">
-  <img id="thingy" src="https://raw.githubusercontent.com/byramhills-clubs/bhhs-club-directory/main/Clubs.png">
-  <button id="TheButton" onclick="browse()">Find Clubs ↗</button>
-  <div id="clubList"></div>
+<header id="hero">
+  <img id="logo" src="bhLogo.png" alt="Byram Hills">
+  <img id="thingy" src="Clubs.png" alt="Byram Hills Clubs and Activities">
+  <button id="TheButton">Find Clubs ↗</button>
+</header>
+
+<div id="directory">
+
+  <div class="page masthead">
+    <div class="masthead-top">
+      <button class="back" id="backBtn"><img src="bhLogo.png" alt="">Byram Hills High School</button>
+      <span id="dateLine"></span>
+    </div>
+    <div class="title-row">
+      <h1>Clubs <i>&amp;</i> Activities</h1>
+      <p class="title-note" id="titleNote"></p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="page">
+      <div class="lookup" id="lookup">
+        <label for="q">Look up</label>
+        <input id="q" type="search" autocomplete="off" placeholder="a club, a teacher, a room number…">
+        <button class="clear" id="clearQ">clear</button>
+      </div>
+
+      <div class="week">
+        <span class="week-label">Free on</span>
+        <div class="week-boxes" id="weekBoxes" role="group" aria-label="Filter by meeting day"></div>
+      </div>
+
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="status">
+      <span id="count" aria-live="polite"></span>
+      <button id="resetBtn" hidden>show all clubs</button>
+    </div>
+
+    <div class="col-heads" id="colHeads" aria-hidden="true">
+      <span>Club</span><span>Days</span><span>When</span><span>Room</span><span></span>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="nothing" id="nothing">
+      <p id="nothingTitle">Nothing under that.</p>
+      <span id="nothingText">Check the spelling, or try a teacher's last name.</span><br>
+      <button class="act" id="nothingReset">Show all clubs</button>
+    </div>
+
+    <footer>
+      Made by the Students Who Code club, Room 417.
+      If a club's time or room is wrong, email its advisor or Mr. Lewick
+      (<a href="mailto:clewick@byramhills.net">clewick@byramhills.net</a>).
+    </footer>
+  </div>
 </div>
 
+<div class="note" id="note" role="status"></div>
+
+<script src="clubs.js"></script>
 <script>
-function browse() {
-  document.querySelector('.image-wall').classList.add('fade-out');
-  document.getElementById('content').classList.add('open');
-  displayClubs();
+/* ---------- basic info ---------- */
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+const LETTER = { Monday: "M", Tuesday: "T", Wednesday: "W", Thursday: "Th", Friday: "F" };
+const CATEGORIES = ["Academic", "Community Building", "Service Based", "General Interests"];
+const TODAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][new Date().getDay()];
+
+CLUBS.forEach(club => {
+  club.id = club.name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  club.emails = (club.email || "").split(",").map(e => e.trim()).filter(Boolean);
+  club.text = [club.name, club.category, club.description, club.advisor, club.location, club.meetingTime]
+    .join(" ").toLowerCase();
+});
+
+const state = { q: "", cat: "All", day: null, order: "az", starred: false, open: null };
+
+/* ---------- starred clubs, kept in this browser ---------- */
+let starred = new Set();
+try { starred = new Set(JSON.parse(localStorage.getItem("bhStarred") || "[]")); } catch (e) {}
+function saveStars() {
+  try { localStorage.setItem("bhStarred", JSON.stringify([...starred])); } catch (e) {}
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function mark(t) {
+  const safe = esc(t);
+  const words = state.q.split(/\s+/).filter(w => w.length > 1);
+  if (!words.length) return safe;
+  const re = new RegExp("(" + words.map(w => esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+}
+
+function unknown(v) {
+  return !v || /^(tbd|contact advisor)$/i.test(v.trim());
+}
+
+let noteTimer;
+function note(msg) {
+  $("#note").textContent = msg;
+  $("#note").classList.add("show");
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => $("#note").classList.remove("show"), 1600);
+}
+
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); note(msg); }
+  catch (e) { prompt("Copy this:", text); }
+}
+
+/* ---------- filtering ---------- */
+function fits(club, skip) {
+  if (state.q && !state.q.toLowerCase().split(/\s+/).every(w => club.text.includes(w))) return false;
+  if (skip !== "cat" && state.cat !== "All" && club.category !== state.cat) return false;
+  if (skip !== "day" && state.day && !club.days.includes(state.day)) return false;
+  if (state.starred && !starred.has(club.id)) return false;
+  return true;
+}
+
+/* ---------- controls ---------- */
+function drawControls() {
+  // Week boxes
+  const wk = $("#weekBoxes");
+  wk.innerHTML = WEEKDAYS.map(d => `
+    <button data-day="${d}" aria-pressed="${state.day === d}" class="${d === TODAY ? "is-today" : ""}"
+      title="${d}${d === TODAY ? " (today)" : ""}">${LETTER[d]}</button>`).join("");
+
+  // Category tabs + order switch
+  const tab = (label, value, n) =>
+    `<button class="tab" data-cat="${value}" aria-pressed="${state.cat === value && !state.starred}">${label}<sup>${n}</sup></button>`;
+
+  $("#tabs").innerHTML =
+    tab("All", "All", CLUBS.filter(c => fits(c, "cat")).length) +
+    CATEGORIES.map(c => tab(c, c, CLUBS.filter(x => x.category === c && fits(x, "cat")).length)).join("") +
+    `<button class="tab" data-starred aria-pressed="${state.starred}">Starred<sup>${starred.size}</sup></button>` +
+    `<span class="spacer"></span>
+     <span class="order">List by
+       <button data-order="az" aria-pressed="${state.order === "az"}">name</button> /
+       <button data-order="cat" aria-pressed="${state.order === "cat"}">category</button>
+     </span>`;
+}
+
+$("#weekBoxes").addEventListener("click", e => {
+  const b = e.target.closest("[data-day]");
+  if (!b) return;
+  set({ day: state.day === b.dataset.day ? null : b.dataset.day });
+});
+
+$("#tabs").addEventListener("click", e => {
+  const c = e.target.closest("[data-cat]");
+  const s = e.target.closest("[data-starred]");
+  const o = e.target.closest("[data-order]");
+  if (c) set({ cat: c.dataset.cat, starred: false });
+  if (s) set({ starred: !state.starred, cat: "All" });
+  if (o) set({ order: o.dataset.order });
+});
+
+function set(changes) {
+  Object.assign(state, changes);
+  drawControls();
+  drawList();
+}
+
+/* ---------- one row ---------- */
+function rowHTML(club) {
+  const flexible = !club.days.some(d => WEEKDAYS.includes(d));
+  const strip = flexible
+    ? `<span class="strip-note">varies</span>`
+    : `<span class="strip">${WEEKDAYS.map(d =>
+        `<span class="${club.days.includes(d) ? "on" : ""} ${d === TODAY ? "today" : ""}">${LETTER[d]}</span>`).join("")}</span>`;
+
+  const advisors = club.advisor.split(/\s+and\s+|,\s*/);
+  const mailLinks = club.emails.map((email, i) => {
+    const who = club.emails.length > 1 ? (advisors[i] || email) : (advisors.length === 1 ? club.advisor : "the advisors");
+    const subj = encodeURIComponent(club.name);
+    return `<a class="act ${i === 0 ? "primary" : ""}" href="mailto:${esc(email)}?subject=${subj}">Email ${esc(who)}</a>`;
+  }).join("");
+
+  const isOpen = state.open === club.id;
+  const isStarred = starred.has(club.id);
+
+  return `
+  <div class="row ${isOpen ? "open" : ""}" id="club-${club.id}">
+    <button class="row-main" data-open="${club.id}" aria-expanded="${isOpen}">
+      <span>
+        <span class="name">${mark(club.name)}</span>${isStarred ? '<span class="saved-mark" title="Starred">★</span>' : ""}
+        <span class="cat">${esc(club.category)}</span>
+      </span>
+      <span class="days-col">${strip}</span>
+      <span class="cell when ${unknown(club.meetingTime) ? "muted" : ""}">${unknown(club.meetingTime) ? "not set yet" : mark(club.meetingTime)}</span>
+      <span class="cell where mono ${unknown(club.location) ? "muted" : ""}">${unknown(club.location) ? "—" : mark(club.location)}</span>
+      <span class="toggle" aria-hidden="true">+</span>
+    </button>
+    <div class="details">
+      <p>${mark(club.description)}</p>
+      <dl>
+        <dt>Advisor</dt><dd>${mark(club.advisor)}</dd>
+        ${club.emails.length ? `<dt>Email</dt><dd>${club.emails.map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>")}</dd>` : ""}
+        <dt>Meets</dt><dd>${unknown(club.meetingTime) ? "Ask the advisor" : esc(club.meetingTime)}${unknown(club.location) ? "" : ", " + esc(club.location)}</dd>
+      </dl>
+      <div class="actions">
+        ${mailLinks}
+        <button class="act" data-star="${club.id}">${isStarred ? "★ Starred" : "☆ Star this club"}</button>
+        <button class="act" data-link="${club.id}">Copy link</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- the list ---------- */
+function drawList() {
+  const shown = CLUBS.filter(c => fits(c)).sort((a, b) => a.name.localeCompare(b.name));
+
+  // Put clubs whose name matches the search at the top
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    shown.sort((a, b) => b.name.toLowerCase().includes(q) - a.name.toLowerCase().includes(q));
+  }
+
+  let groups = [];
+  if (state.q) {
+    groups = [{ mark: "", clubs: shown, flat: true }];
+  } else if (state.order === "cat") {
+    groups = CATEGORIES.map(c => ({ mark: c, clubs: shown.filter(x => x.category === c), byCat: true }));
+  } else {
+    const letters = [...new Set(shown.map(c => c.name[0].toUpperCase()))];
+    groups = letters.map(l => ({ mark: l, clubs: shown.filter(c => c.name[0].toUpperCase() === l) }));
+  }
+
+  $("#list").innerHTML = groups.filter(g => g.clubs.length).map(g => {
+    if (g.flat) return `<div style="border-bottom:1px solid var(--ink)">${g.clubs.map(rowHTML).join("")}</div>`;
+    return `<section class="group ${g.byCat ? "by-category" : ""}">
+      <div class="group-mark">${esc(g.mark)}</div>
+      <div>${g.clubs.map(rowHTML).join("")}</div>
+    </section>`;
+  }).join("");
+
+  // Status line
+  const filtered = state.q || state.cat !== "All" || state.day || state.starred;
+  let words = `${shown.length} ${shown.length === 1 ? "club" : "clubs"}`;
+  if (state.day) words += state.day === TODAY ? ` meeting today (${state.day})` : ` meeting on ${state.day}`;
+  if (state.cat !== "All") words += ` in ${state.cat}`;
+  if (state.starred) words += " starred";
+  if (state.q) words += ` matching “${state.q}”`;
+  $("#count").textContent = filtered ? words : `${CLUBS.length} clubs, ${state.order === "cat" ? "by category" : "A to Z"}`;
+  $("#resetBtn").hidden = !filtered;
+
+  // Empty
+  const empty = shown.length === 0;
+  $("#nothing").classList.toggle("show", empty);
+  $("#colHeads").style.display = empty ? "none" : "";
+  if (empty && state.starred && starred.size === 0) {
+    $("#nothingTitle").textContent = "You haven't starred anything.";
+    $("#nothingText").textContent = "Open a club and press “Star this club” to keep it here.";
+  } else if (empty) {
+    $("#nothingTitle").textContent = "Nothing under that.";
+    $("#nothingText").textContent = "Check the spelling, or try a teacher's last name.";
+  }
+}
+
+/* ---------- opening a row ---------- */
+$("#list").addEventListener("click", e => {
+  const opener = e.target.closest("[data-open]");
+  const star = e.target.closest("[data-star]");
+  const link = e.target.closest("[data-link]");
+
+  if (opener) {
+    const id = opener.dataset.open;
+    state.open = state.open === id ? null : id;
+    history.replaceState(null, "", state.open ? "#" + state.open : location.pathname);
+    drawList();
+  }
+
+  if (star) {
+    const id = star.dataset.star;
+    starred.has(id) ? starred.delete(id) : starred.add(id);
+    saveStars();
+    note(starred.has(id) ? "Starred" : "Removed from starred");
+    drawControls();
+    drawList();
+  }
+
+  if (link) {
+    copy(location.href.split("#")[0] + "#" + link.dataset.link, "Link copied");
+  }
+});
+
+function jumpTo(id) {
+  const el = document.getElementById("club-" + id);
+  if (!el) return;
+  const offset = $(".controls").offsetHeight + 12;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset });
+}
+
+/* ---------- search box ---------- */
+let typing;
+$("#q").addEventListener("input", e => {
+  $("#lookup").classList.toggle("has-text", !!e.target.value);
+  clearTimeout(typing);
+  typing = setTimeout(() => set({ q: e.target.value.trim() }), 120);
+});
+
+$("#clearQ").addEventListener("click", () => {
+  $("#q").value = "";
+  $("#lookup").classList.remove("has-text");
+  set({ q: "" });
+  $("#q").focus();
+});
+
+function showAll() {
+  $("#q").value = "";
+  $("#lookup").classList.remove("has-text");
+  set({ q: "", cat: "All", day: null, starred: false });
+}
+
+$("#resetBtn").addEventListener("click", showAll);
+$("#nothingReset").addEventListener("click", showAll);
+
+/* ---------- landing <-> directory ---------- */
+function openDirectory() {
+  document.querySelector(".image-wall").classList.add("fade-out");
+  document.body.classList.remove("landing");
+  $("#hero").style.display = "none";
+  $("#directory").classList.add("open");
+  window.scrollTo(0, 0);
+}
+
+function backToStart() {
+  $("#directory").classList.remove("open");
+  $("#hero").style.display = "";
+  document.body.classList.add("landing");
+  document.querySelector(".image-wall").classList.remove("fade-out");
+  window.scrollTo(0, 0);
+}
+
+$("#TheButton").addEventListener("click", openDirectory);
+$("#backBtn").addEventListener("click", backToStart);
+
+document.addEventListener("keydown", e => {
+  const inField = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
+  if (e.key === "/" && !inField) {
+    e.preventDefault();
+    if (!$("#directory").classList.contains("open")) openDirectory();
+    $("#q").focus();
+  }
+});
+
+/* ---------- start ---------- */
+const now = new Date();
+const year = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+$("#dateLine").textContent = `${year}–${String(year + 1).slice(2)} school year`;
+
+const todayCount = CLUBS.filter(c => c.days.includes(TODAY)).length;
+$("#titleNote").textContent = WEEKDAYS.includes(TODAY) && todayCount
+  ? `${CLUBS.length} clubs. ${todayCount} of them meet today after school.`
+  : `${CLUBS.length} clubs. Pick a day you're free and see what meets.`;
+
+drawControls();
+drawList();
+
+// A shared link like .../#math-team opens that club directly
+const fromLink = location.hash.slice(1);
+if (fromLink && CLUBS.some(c => c.id === fromLink)) {
+  openDirectory();
+  set({ open: fromLink });
+  setTimeout(() => jumpTo(fromLink), 600);
 }
 </script>
-<script src="clubs.js"></script>
 </body>
 </html>
