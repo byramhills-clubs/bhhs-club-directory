@@ -98,7 +98,11 @@ const CLUBS = [
     location: "TBD",
     description: "Matches students who need help in a class with older students who already took it. Tutors volunteer once their past teacher approves. To get a tutor or become one, fill out the form and turn it in to Mr. Allen.",
     advisor: "Mr. Allen",
-    email: "mallen@byramhills.net"
+    email: "mallen@byramhills.net",
+    links: [
+      { label: "Apply to be a tutor", url: "https://docs.google.com/document/d/1VeH8QI4y_74koqmfbNZL9xd0HbWhM5V3Sr2bHhKMeeY/edit" },
+      { label: "Request a tutor", url: "https://docs.google.com/forms/d/e/1FAIpQLSe-C0mmGiHTS73NAmfl5co9bTxJsLWl0pZWd5e8mBEkBMn28Q/viewform" }
+    ]
   },
   {
     name: "Pre-Pre Med Club",
@@ -137,7 +141,7 @@ const CLUBS = [
     meetingTime: "Tuesdays and Thursdays 2:30-4:00",
     location: "TBD",
     description: "Students learn speech and debate skills and write cases for local, regional, and national tournaments. Events include Oratory, Interpretation, Extemporaneous, Lincoln-Douglas, and Public Forum. Tournaments run on Saturdays, and some start on Friday.",
-    advisor: "Mr. Andriello and Ms. Smith",
+    advisor: "Mr. Andriello (head coach) and Ms. Smith (assistant coach)",
     email: "tandriello@byramhills.net,ksmith@byramhills.net"
   },
   {
@@ -250,7 +254,12 @@ const CLUBS = [
     location: "TBD",
     description: "The Byram Hills High School newspaper, publishing new articles online every day at bhhsoracle.org. Students build journalism and writing skills while covering issues that matter to the school and community. Email bhhsoracle@byramhills.net to join.",
     advisor: "Mrs. Eshoo",
-    email: "ceshoo@byramhills.org"
+    email: "ceshoo@byramhills.org",
+    note: "To join, email the paper at bhhsoracle@byramhills.net.",
+    links: [
+      { label: "Read The Oracle", url: "https://www.bhhsoracle.org/" },
+      { label: "Facebook", url: "https://www.facebook.com/bhhsoracle" }
+    ]
   },
   {
     name: "Social Media and Content Creation Club",
@@ -342,7 +351,10 @@ const CLUBS = [
     location: "Mr. Hubbs' Room",
     description: "Raises money and awareness to help end Alzheimer's disease. The club walks in the annual Walk to End Alzheimer's, runs bake sales and fundraisers, and has held a music event for memory care patients at the Bristal. Google Classroom code: hd5zs73.",
     advisor: "Ms. Dellacioppa",
-    email: ""
+    email: "",
+    links: [
+      { label: "Walk or donate", url: "http://act.alz.org/goto/GAGA_BHHS" }
+    ]
   },
   {
     name: "Interact",
@@ -597,26 +609,3 @@ const CLUBS = [
     email: "mmontalbano@byramhills.net"
   }
 ];
-
-function displayClubs() {
-  const clubList = document.getElementById("clubList");
-  clubList.innerHTML = "";
-
-  CLUBS.forEach(club => {
-    const card = document.createElement("div");
-    card.className = "club-card";
-
-    card.innerHTML = `
-      <h2>${club.name}</h2>
-      <span class="club-category">${club.category}</span>
-      <p><strong>Days:</strong> ${club.days.join(", ")}</p>
-      <p><strong>Meeting Time:</strong> ${club.meetingTime}</p>
-      <p><strong>Location:</strong> ${club.location}</p>
-      <p>${club.description}</p>
-      <p><strong>Advisor:</strong> ${club.advisor}</p>
-      ${club.email ? `<p><strong>Email:</strong> ${club.email.split(",").map(email => `<a href="mailto:${email.trim()}">${email.trim()}</a>`).join(", ")}</p>` : ""}
-    `;
-
-    clubList.appendChild(card);
-  });
-}
