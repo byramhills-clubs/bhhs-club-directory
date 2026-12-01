@@ -654,8 +654,179 @@ mark {
   margin-top: 16px;
 }
 
+/* Starting / running a club */
+.top-right {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.top-right a {
+  color: var(--maroon);
+  text-underline-offset: 3px;
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 3px double var(--ink);
+  scroll-margin-top: 150px;
+}
+
+.guide h2 {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 34px;
+  letter-spacing: -.01em;
+}
+
+.guide a {
+  color: var(--maroon);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.guide-lead {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.needs {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.needs li {
+  padding: 7px 0 7px 26px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--ink);
+}
+
+.steps {
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 8px 0 8px 34px;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 7px;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.steps b { font-weight: 600; }
+
+.deadlines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.deadlines caption {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-bottom: 6px;
+}
+
+.deadlines th,
+.deadlines td {
+  text-align: left;
+  padding: 9px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.deadlines th { width: 80px; font-weight: 600; }
+
+.deadlines .state {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.deadlines tr.past td:not(.state),
+.deadlines tr.past th { color: #a39c8e; text-decoration: line-through; }
+.deadlines tr.next .state { color: var(--maroon); }
+
+.howto {
+  margin: 0;
+}
+
+.howto dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.howto dt:first-child { border-top: none; padding-top: 0; }
+
+.howto dd {
+  margin: 5px 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.contact {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.contact span {
+  display: block;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+footer > div + div { margin-top: 6px; }
+
 footer {
-  padding: 34px 0 60px;
+  margin-top: 56px;
+  border-top: 1px solid var(--ink);
+  padding: 30px 0 60px;
   font-size: 14px;
   line-height: 1.6;
   color: var(--ink-soft);
@@ -721,6 +892,8 @@ footer a { color: var(--maroon); }
   .row-main .where { order: 4; }
 
   .details { grid-template-columns: 1fr; gap: 18px; }
+  .guide { grid-template-columns: 1fr; gap: 40px; }
+  #helpLink { display: none; }
   .details p { font-size: 17px; }
 }
 
@@ -760,7 +933,7 @@ footer a { color: var(--maroon); }
   <div class="page masthead">
     <div class="masthead-top">
       <button class="back" id="backBtn"><img src="bhLogo.png" alt="">Byram Hills High School</button>
-      <span id="dateLine"></span>
+      <span class="top-right"><a href="#start-a-club" id="helpLink">Start or run a club</a><span id="dateLine"></span></span>
     </div>
     <div class="title-row">
       <h1>Clubs <i>&amp;</i> Activities</h1>
@@ -803,10 +976,74 @@ footer a { color: var(--maroon); }
       <button class="act" id="nothingReset">Show all clubs</button>
     </div>
 
+    <section class="guide" id="start-a-club">
+      <div class="guide-col">
+        <h2>Starting a club</h2>
+        <p class="guide-lead">A new club gets approved if it has all three of these:</p>
+        <ul class="needs">
+          <li>A purpose no existing club already covers</li>
+          <li>10 founding members, each signing a list with their name</li>
+          <li>A teacher willing to be the faculty advisor</li>
+        </ul>
+
+        <ol class="steps">
+          <li><b>Fill out the interest form.</b> <a href="https://docs.google.com/forms/d/e/1FAIpQLSclEdBBNIeW7a13eypP4GQ0T1oFAkiy10bO34-EP6M0rX179Q/viewform" target="_blank" rel="noopener">New club interest form ↗</a></li>
+          <li><b>Meet with Ms. Albert.</b> Email her once the form is in to set up a time.</li>
+          <li><b>Hand in your portfolio</b> before the deadline. <a href="https://drive.google.com/open?id=1o-5cvzzWFaW_vybVDAeEVWX4sy337sltGwvUONLGGe4" target="_blank" rel="noopener">What goes in it ↗</a></li>
+          <li><b>The faculty review it</b> and decide.</li>
+          <li><b>You hear back</b> with an answer.</li>
+        </ol>
+
+        <table class="deadlines">
+          <caption>Portfolio deadlines, 2026–27</caption>
+          <tr data-date="2026-10-02"><th>Fall</th><td>October 2, 2026</td><td class="state"></td></tr>
+          <tr data-date="2027-01-15"><th>Spring</th><td>January 15, 2027</td><td class="state"></td></tr>
+        </table>
+      </div>
+
+      <div class="guide-col">
+        <h2>Running a club</h2>
+        <dl class="howto">
+          <dt>Officer meetings</dt>
+          <dd>Club officers meet through the year and have their own Google Classroom (ask Ms. Albert to be added).
+            <a href="https://drive.google.com/open?id=1Yf5vZ4dem7-LFRqs-6fz5Cw1tMaBgbLoRVxsFwn27zQ" target="_blank" rel="noopener">Dates, times and rooms ↗</a></dd>
+
+          <dt>Club log</dt>
+          <dd>Every meeting goes in your club log: the date, agenda, what you did, and who came. Make a copy of the template, keep it updated, and share it with your advisor.
+            <a href="https://drive.google.com/open?id=1pShX0lt5wAgQ5dgUgU5QENqywls-PXv33wu--NRiVTE" target="_blank" rel="noopener">Club log template ↗</a></dd>
+
+          <dt>Fundraising</dt>
+          <dd>All clubs follow the same fundraising process.
+            <a href="https://drive.google.com/open?id=1sIfQrxNVld_BhfRvl621iuFf0wKdNniZd_f2--O6hKM" target="_blank" rel="noopener">Fundraising process ↗</a></dd>
+
+          <dt>Bake sales</dt>
+          <dd>Your advisor adds the sale to the bake sale calendar or emails Ms. Lewis. Each club can hold up to 2 bake sales a week.</dd>
+
+          <dt>Selling food at games</dt>
+          <dd>Clubs can run the concession stand at home games. Your advisor fills out the sign-up sheet.
+            <a href="https://drive.google.com/open?id=1iPXaZFEb8He4Cqda5wU73nn_DsOq6_dsgTQn0jJx2l0" target="_blank" rel="noopener">Concession stand rules ↗</a></dd>
+
+          <dt>Getting the word out</dt>
+          <dd>Ask your advisor to submit your event for the morning announcements. Email flyers to Ms. Albert for the hallway screens, and add the event to the calendar on the MyBobcat site.</dd>
+        </dl>
+      </div>
+    </section>
+
     <footer>
-      Made by the Students Who Code club, Room 417.
-      If a club's time or room is wrong, email its advisor or Mr. Lewick
-      (<a href="mailto:clewick@byramhills.net">clewick@byramhills.net</a>).
+      <div class="contact">
+        <span>Questions about clubs, or not sure where to start?</span>
+        Ms. Albert, <a href="mailto:lalbert@byramhills.net">lalbert@byramhills.net</a>
+      </div>
+      <div>
+        School accounts:
+        <a href="https://www.instagram.com/bhbobcats" target="_blank" rel="noopener">Instagram @bhbobcats</a> ·
+        <a href="https://www.youtube.com/@ByramHillsCSD" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <div>
+        This directory is made by the Students Who Code club, Room 417.
+        If a club's time or room is wrong, email its advisor or Mr. Lewick
+        (<a href="mailto:clewick@byramhills.net">clewick@byramhills.net</a>).
+      </div>
     </footer>
   </div>
 </div>
@@ -934,7 +1171,7 @@ function rowHTML(club) {
   const mailLinks = club.emails.map((email, i) => {
     const who = club.emails.length > 1 ? (advisors[i] || email) : (advisors.length === 1 ? club.advisor : "the advisors");
     const subj = encodeURIComponent(club.name);
-    return `<a class="act ${i === 0 ? "primary" : ""}" href="mailto:${esc(email)}?subject=${subj}">Email ${esc(who)}</a>`;
+    return `<a class="act ${i === 0 ? "primary" : ""}" href="mailto:${esc(email)}?subject=${subj}">Email ${esc(who.replace(/\s*\(.*?\)/g, ""))}</a>`;
   }).join("");
 
   const isOpen = state.open === club.id;
@@ -958,9 +1195,11 @@ function rowHTML(club) {
         <dt>Advisor</dt><dd>${mark(club.advisor)}</dd>
         ${club.emails.length ? `<dt>Email</dt><dd>${club.emails.map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>")}</dd>` : ""}
         <dt>Meets</dt><dd>${unknown(club.meetingTime) ? "Ask the advisor" : esc(club.meetingTime)}${unknown(club.location) ? "" : ", " + esc(club.location)}</dd>
+        ${club.note ? `<dt>Good to know</dt><dd>${esc(club.note)}</dd>` : ""}
       </dl>
       <div class="actions">
         ${mailLinks}
+        ${(club.links || []).map(l => `<a class="act" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
         <button class="act" data-star="${club.id}">${isStarred ? "★ Starred" : "☆ Star this club"}</button>
         <button class="act" data-link="${club.id}">Copy link</button>
       </div>
@@ -1115,6 +1354,27 @@ const todayCount = CLUBS.filter(c => c.days.includes(TODAY)).length;
 $("#titleNote").textContent = WEEKDAYS.includes(TODAY) && todayCount
   ? `${CLUBS.length} clubs. ${todayCount} of them meet today after school.`
   : `${CLUBS.length} clubs. Pick a day you're free and see what meets.`;
+
+// Mark which new-club deadline is next
+let nextFound = false;
+document.querySelectorAll(".deadlines tr").forEach(tr => {
+  const due = new Date(tr.dataset.date + "T23:59:59");
+  const state = tr.querySelector(".state");
+  if (due < now) {
+    tr.classList.add("past");
+    state.textContent = "passed";
+  } else if (!nextFound) {
+    nextFound = true;
+    tr.classList.add("next");
+    const days = Math.ceil((due - now) / 86400000);
+    state.textContent = days === 1 ? "tomorrow" : `${days} days left`;
+  }
+});
+
+$("#helpLink").addEventListener("click", e => {
+  e.preventDefault();
+  $("#start-a-club").scrollIntoView();
+});
 
 drawControls();
 drawList();
