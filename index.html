@@ -998,6 +998,105 @@ footer a { color: var(--maroon); }
 .note.show { opacity: 1; }
 
 /* ---------------------------------------------------------
+   SCHOOL COLORS: navy header and footer, scarlet stripe.
+   Full-width bands use a box-shadow + clip-path so they reach
+   the screen edges without causing sideways scrolling.
+   --------------------------------------------------------- */
+:root {
+  --navy: #13203b;
+  --navy-2: #1d2d50;
+  --navy-tint: #eef1f7;
+  --scarlet-bright: #ff5a5f;
+}
+
+.masthead {
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+  color: #fff;
+}
+
+.masthead-top {
+  color: #c4cbe0;
+  border-bottom-color: rgba(255, 255, 255, .25);
+}
+
+.back { color: #c4cbe0; }
+.back:hover { color: #fff; }
+.top-right a { color: #fff; text-decoration-color: var(--scarlet-bright); }
+
+.title-row {
+  border-bottom: none;
+  padding-bottom: 26px;
+}
+
+.title-row h1 { color: #fff; }
+.title-row h1 i { color: var(--scarlet-bright); }
+.title-note { color: #c4cbe0; }
+
+/* Controls */
+.controls { border-top: 6px solid var(--maroon); border-bottom: 2px solid var(--navy); }
+.lookup { border-bottom-color: var(--navy); }
+.week-boxes { border-color: var(--navy); }
+.week-boxes button { border-right-color: var(--navy); color: var(--navy); }
+.week-boxes button:hover { background: var(--navy-tint); }
+.week-boxes button[aria-pressed="true"] { background: var(--maroon); color: #fff; }
+.tab[aria-pressed="true"] { color: var(--navy); border-bottom-width: 3px; }
+.tab sup { color: var(--maroon); }
+
+/* List */
+.col-heads { border-bottom: 2px solid var(--navy); color: var(--navy); font-weight: 600; }
+.group { border-bottom-color: var(--navy); }
+.row-main:hover { background: var(--navy-tint); }
+.row-main { padding-left: 8px; padding-right: 8px; margin: 0 -8px; width: calc(100% + 16px); }
+.row.open { background: var(--navy-tint); box-shadow: inset 4px 0 0 var(--maroon); }
+.row.open .row-main, .row.open .details { padding-left: 16px; padding-right: 12px; }
+.row.open .row-main { margin: 0; width: 100%; }
+.group.by-category .group-mark { color: var(--navy); border-bottom: 2px solid var(--maroon); }
+
+/* Week view */
+.week-grid { border-top: none; border-bottom: 2px solid var(--navy); }
+.day-col h3 {
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 12px;
+  margin: 0 -12px 6px;
+  border-bottom: none;
+}
+.day-col:first-child h3 { margin-left: 0; }
+.day-col:last-child h3 { margin-right: 0; }
+.day-col.today h3 { background: var(--maroon); border-bottom: none; }
+.day-col h3 span { color: #fff; font-weight: 600; }
+
+/* Starting / running a club: light navy band */
+.guide {
+  background: var(--navy-tint);
+  box-shadow: 0 0 0 100vmax var(--navy-tint);
+  clip-path: inset(0 -100vmax);
+  border-top: 6px solid var(--maroon);
+  padding: 34px 0 40px;
+}
+
+.guide h2 { color: var(--navy); }
+.needs li::before { border-color: var(--maroon); background: #fff; }
+.deadlines th, .deadlines td { border-color: var(--navy); }
+
+/* Footer: navy band */
+footer {
+  margin-top: 0;
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+  border-top: none;
+  color: #c4cbe0;
+  padding: 34px 0 50px;
+}
+
+footer a { color: #fff; }
+.contact { color: #fff; }
+.contact span { color: #c4cbe0; }
+
+/* ---------------------------------------------------------
    SMALL SCREENS
    --------------------------------------------------------- */
 @media (max-width: 860px) {
@@ -1051,6 +1150,11 @@ footer a { color: var(--maroon); }
 @media print {
   @page { margin: 14mm; }
   body, #directory { background: white !important; }
+  .masthead, .guide, footer { background: none !important; box-shadow: none !important; clip-path: none !important; color: #000 !important; }
+  .title-row h1 { color: #000 !important; }
+  .title-row h1 i { color: #b01c24 !important; }
+  .row.open { background: none !important; box-shadow: none !important; }
+  .day-col h3 { background: none !important; color: #000 !important; }
   .image-wall, #hero, .controls, .status, .guide, footer, .note,
   .toggle, .details, .shots, .masthead-top .back, #helpLink, .saved-mark { display: none !important; }
   #directory { display: block !important; animation: none !important; }
