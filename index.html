@@ -14,24 +14,24 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 /* ---------------------------------------------------------
-   Colors: school maroon on paper. One accent, no gradients.
+   Colors: Byram Hills scarlet and navy on white. No gradients.
    --------------------------------------------------------- */
 :root {
-  --paper: #f5f1e8;
-  --paper-dark: #ebe5d8;
-  --ink: #1c1a17;
-  --ink-soft: #5c574e;
-  --rule: #cfc7b6;
-  --maroon: #9a1c1f;
-  --maroon-tint: #ecd9d3;
+  --paper: #ffffff;
+  --paper-dark: #f1f3f7;
+  --ink: #13203b;
+  --ink-soft: #566079;
+  --rule: #d9dde5;
+  --maroon: #b01c24;
+  --maroon-tint: #fbe3e4;
 
   --serif: "Newsreader", Georgia, serif;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", "Courier New", monospace;
+  --mono: var(--sans);
 }
 
 * { box-sizing: border-box; }
@@ -161,9 +161,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .04em;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
   padding-bottom: 10px;
   border-bottom: 1px solid var(--ink);
@@ -176,8 +175,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: none;
   border: none;
   padding: 0;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
@@ -242,8 +241,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .lookup label {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
   white-space: nowrap;
 }
@@ -260,15 +259,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   outline: none;
 }
 
-.lookup input::placeholder { color: #a39c8e; font-style: italic; }
+.lookup input::placeholder { color: #9aa2b1; font-style: italic; }
 .lookup input::-webkit-search-cancel-button { display: none; }
 .lookup:focus-within { border-color: var(--maroon); }
 
 .lookup .clear {
   border: none;
   background: none;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--maroon);
   padding: 0;
   visibility: hidden;
@@ -284,8 +283,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .week-label {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
@@ -300,7 +299,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: none;
   border-right: 1px solid var(--ink);
   background: none;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 13px;
   position: relative;
 }
@@ -348,7 +347,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .tab sup {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 10px;
   margin-left: 2px;
 }
@@ -369,8 +368,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .order {
   flex-shrink: 0;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
   white-space: nowrap;
 }
@@ -379,8 +378,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: none;
   border: none;
   padding: 0;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -398,8 +397,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-content: space-between;
   gap: 16px;
   padding: 18px 0 8px;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
@@ -407,8 +406,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: none;
   border: none;
   padding: 0;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--maroon);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -426,10 +425,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .col-heads {
   padding: 8px 0;
   border-bottom: 1px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
@@ -515,10 +512,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink);
 }
 
-.cell.muted { color: #a39c8e; }
+.cell.muted { color: #9aa2b1; }
 
 .mono {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 13px;
 }
 
@@ -526,7 +523,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strip {
   display: inline-flex;
   gap: 3px;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
 }
 
@@ -536,7 +533,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--rule);
-  color: #b3ab9c;
+  color: #a9b0bd;
 }
 
 .strip span.on {
@@ -551,14 +548,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .strip-note {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--ink-soft);
   font-style: italic;
 }
 
 .toggle {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 18px;
   color: var(--ink-soft);
   text-align: right;
@@ -590,10 +587,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 .details dt {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
@@ -720,8 +715,8 @@ mark {
 }
 
 .day-col h3 span {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 12px;
   color: var(--maroon);
   vertical-align: 3px;
   margin-left: 4px;
@@ -750,7 +745,7 @@ mark {
 .wk small {
   display: block;
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.35;
   color: var(--ink-soft);
 }
@@ -760,7 +755,7 @@ mark {
 .day-col .none {
   margin: 10px 0;
   font-size: 13px;
-  color: #a39c8e;
+  color: #9aa2b1;
   font-style: italic;
 }
 
@@ -911,10 +906,8 @@ mark {
 
 .deadlines caption {
   text-align: left;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
   padding-bottom: 6px;
 }
@@ -931,13 +924,13 @@ mark {
 
 .deadlines .state {
   text-align: right;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--ink-soft);
 }
 
 .deadlines tr.past td:not(.state),
-.deadlines tr.past th { color: #a39c8e; text-decoration: line-through; }
+.deadlines tr.past th { color: #9aa2b1; text-decoration: line-through; }
 .deadlines tr.next .state { color: var(--maroon); }
 
 .howto {
@@ -945,10 +938,8 @@ mark {
 }
 
 .howto dt {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
   color: var(--ink-soft);
   padding-top: 14px;
   border-top: 1px solid var(--rule);
@@ -995,7 +986,7 @@ footer a { color: var(--maroon); }
   transform: translateX(-50%);
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 13px;
   padding: 10px 16px;
   opacity: 0;
