@@ -1,1 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 540px; margin: 40px auto; background: #0f172a; color: #f8fafc; padding: 0 16px; }
+    .box { background: #1e293b; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    button { background: #3b82f6; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 8px; }
+    input { padding: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; width: 92%; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <strong>Advisor / President Login</strong>
+    <input id="email-input" type="email" placeholder="Email" />
+    <input id="pass-input" type="password" placeholder="Password (6+ chars)" />
+    <div>
+      <button id="signin-btn">Sign In</button>
+      <button id="signup-btn" style="background:#475569;">Create Account</button>
+    </div>
+    <p id="auth-status">Not signed in</p>
+  </div>
 
+  <div class="box">
+    <strong>Live Robotics Announcement:</strong>
+    <p id="live-text">Loading...</p>
+    <input id="msg-input" placeholder="New meeting update..." />
+    <button id="save-btn">Save Update</button>
+    <p id="write-status"></p>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL = "https://wpbhhywvunfqjrmpdclc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_nlni9nzrp5J4LJpMrDW5Yg_H7gVeyIr";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const { data: initial } = await supabase
+      .from("club_updates")
+      .select("next_meeting")
+      .eq("club_id", "robotics")
+      .single();
+    document.getElementById("live-text").textContent = initial?.next_meeting || "(None)";
+
+    supabase
+      .channel("robotics-live")
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "club_updates", filter: "club_id=eq.robotics" }, (payload) => {
+        document.getElementById("live-text").textContent = payload.new.next_meeting;
+      })
+      .subscribe();
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      document.getElementById("auth-status").textContent = session
+        ? `Signed in as: ${session.user.email}`
+        : "Not signed in";
+    });
+
+    document.getElementById("signup-btn").addEventListener("click", async () => {
+      const email = document.getElementById("email-input").value.trim();
+      const password = document.getElementById("pass-input").value;
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) {
+        document.getElementById("auth-status").textContent = error.message;
+      } else if (!data.session) {
+        document.getElementById("auth-status").textContent = "Account created! Click Sign In.";
+      }
+    });
+
+    document.getElementById("signin-btn").addEventListener("click", async () => {
+      const email = document.getElementById("email-input").value.trim();
+      const password = document.getElementById("pass-input").value;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) document.getElementById("auth-status").textContent = error.message;
+    });
+
+    async function attemptWrite(newText) {
+      const status = document.getElementById("write-status");
+      const { data, error } = await supabase
+        .from("club_updates")
+        .update({ next_meeting: newText, updated_at: new Date().toISOString() })
+        .eq("club_id", "robotics")
+        .select();
+
+      if (error) {
+        status.textContent = "Server error: " + error.message;
+      } else if (!data || data.length === 0) {
+        status.textContent = "Blocked by Server RLS: Your email is not in allowed_editors.";
+      } else {
+        status.textContent = "Success: Server accepted write!";
+      }
+    }
+
+    document.getElementById("save-btn").addEventListener("click", () => {
+      attemptWrite(document.getElementById("msg-input").value);
+    });
+
+    window.testHackWrite = () => attemptWrite("HACKED VIA CONSOLE");
+  </script>
+</body>
+</html>
